@@ -59,31 +59,7 @@ EOF
 
 setup_alpine() {
   msg_info "Setup Syncthing"
-  $STD apk add --no-cache syncthing
-
-  msg_info "Creating Syncthing User"
-  if ! id syncthing >/dev/null 2>&1; then
-    adduser -D -H -h /var/lib/syncthing -s /sbin/nologin -G users syncthing
-  fi
-  mkdir -p /var/lib/syncthing/.local/state/syncthing
-  chown -R "syncthing:$(id -gn syncthing)" /var/lib/syncthing
-  msg_ok "Created Syncthing User"
-
-  msg_info "Creating Syncthing Service"
-  cat <<'EOF' >/etc/init.d/syncthing
-#!/sbin/openrc-run
-description="Syncthing"
-command="/usr/bin/syncthing"
-command_args="serve --no-browser --no-restart --logflags=0 --home=/var/lib/syncthing/.local/state/syncthing"
-command_user="syncthing"
-command_background="yes"
-pidfile="/run/syncthing.pid"
-
-depend() {
-  use net
-}
-EOF
-  chmod +x /etc/init.d/syncthing
+  $STD apk add --no-cache syncthing syncthing-openrc
   $STD rc-update add syncthing default
   $STD rc-service syncthing start
   sleep 3
