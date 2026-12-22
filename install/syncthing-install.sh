@@ -30,7 +30,7 @@ setup_deb_based() {
   # Enable and start the systemd service
   systemctl enable -q --now syncthing@syncthing.service
   sleep 5
-  sed -i "{s/127.0.0.1:8384/0.0.0.0:8384/g}" /var/lib/syncthing/config.xml
+  sed -i "{s/127.0.0.1:8384/0.0.0.0:8384/g}" /root/.local/state/syncthing/config.xml
   systemctl restart syncthing@syncthing.service
   msg_ok "Setup Syncthing"
 }
